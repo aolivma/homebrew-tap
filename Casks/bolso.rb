@@ -1,7 +1,6 @@
 cask "bolso" do
   version "2.0.0"
-  # O workflow de release substitui :no_check pelo SHA-256 real do asset.
-  sha256 :no_check
+  sha256 "01f4f8a36ce466b850d14e7a49235ed3274843bed37cce540879aec108ff17f0"
 
   url "https://github.com/aolivma/bolso/releases/download/v#{version}/Bolso-#{version}.zip",
       verified: "github.com/aolivma/bolso/"
