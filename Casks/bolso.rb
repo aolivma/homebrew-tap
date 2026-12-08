@@ -2,8 +2,7 @@ cask "bolso" do
   version "2.0.0"
   sha256 "01f4f8a36ce466b850d14e7a49235ed3274843bed37cce540879aec108ff17f0"
 
-  url "https://github.com/aolivma/bolso/releases/download/v#{version}/Bolso-#{version}.zip",
-      verified: "github.com/aolivma/bolso/"
+  url "https://github.com/aolivma/bolso/releases/download/v#{version}/Bolso-#{version}.zip"
   name "Bolso"
   desc "Gerenciador de área de transferência local-first"
   homepage "https://github.com/aolivma/bolso"
