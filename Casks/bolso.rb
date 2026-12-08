@@ -17,13 +17,18 @@ cask "bolso" do
   app "Bolso.app"
 
   # O app é assinado ad-hoc, sem Developer ID nem notarização. O Homebrew
-  # removeu --no-quarantine, então limpamos o atributo aqui. Não falha a
-  # instalação se o xattr não puder ser removido.
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args:         ["-r", "-d", "com.apple.quarantine", "{{appdir}}/Bolso.app"],
-        must_succeed: false,
-        print_stderr: false
+  # removeu --no-quarantine, então limpamos o atributo aqui. Também abrimos o
+  # app ao final da instalação. Usamos o bloco legado porque o sandbox dos
+  # steps não permite iniciar aplicativos via LaunchServices.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args:         ["-r", "-d", "com.apple.quarantine", "#{appdir}/Bolso.app"],
+                   must_succeed: false,
+                   print_stderr: false
+    system_command "/usr/bin/open",
+                   args:         ["#{appdir}/Bolso.app"],
+                   must_succeed: false,
+                   print_stderr: false
   end
 
   uninstall quit: "com.bolso.app"
@@ -38,7 +43,7 @@ cask "bolso" do
 
   caveats <<~EOS
     O Bolso é distribuído sem assinatura Developer ID nem notarização da Apple.
-    Este cask remove a quarentena na instalação para que o app abra normalmente.
+    Este cask remove a quarentena na instalação e abre o app ao final.
     Se o macOS ainda bloquear o app, execute:
       xattr -dr com.apple.quarantine "/Applications/Bolso.app"
   EOS
