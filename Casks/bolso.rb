@@ -6,7 +6,7 @@ cask "bolso" do
   url "https://github.com/aolivma/bolso/releases/download/v#{version}/Bolso-#{version}.zip",
       verified: "github.com/aolivma/bolso/"
   name "Bolso"
-  desc "Gerenciador de área de transferência local-first para macOS"
+  desc "Gerenciador de área de transferência local-first"
   homepage "https://github.com/aolivma/bolso"
 
   livecheck do
@@ -18,8 +18,6 @@ cask "bolso" do
 
   app "Bolso.app"
 
-  uninstall quit: "com.bolso.app"
-
   # O app é assinado ad-hoc, sem Developer ID nem notarização. O Homebrew
   # removeu --no-quarantine, então limpamos o atributo aqui. Não falha a
   # instalação se o xattr não puder ser removido.
@@ -29,6 +27,8 @@ cask "bolso" do
         must_succeed: false,
         print_stderr: false
   end
+
+  uninstall quit: "com.bolso.app"
 
   zap trash: [
     "~/Library/Application Support/Bolso",
