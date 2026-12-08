@@ -16,10 +16,9 @@ cask "bolso" do
 
   app "Bolso.app"
 
-  # O app é assinado ad-hoc, sem Developer ID nem notarização. O Homebrew
-  # removeu --no-quarantine, então limpamos o atributo aqui. Também abrimos o
-  # app ao final da instalação. Usamos o bloco legado porque o sandbox dos
-  # steps não permite iniciar aplicativos via LaunchServices.
+  # O bloco legado é intencional: o sandbox dos postflight_steps bloqueia o
+  # LaunchServices, então ele é a única forma de abrir o app ao final da
+  # instalação. Também removemos a quarentena do app assinado ad-hoc.
   postflight do
     system_command "/usr/bin/xattr",
                    args:         ["-r", "-d", "com.apple.quarantine", "#{appdir}/Bolso.app"],
