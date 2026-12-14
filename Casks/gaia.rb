@@ -1,6 +1,6 @@
 cask "gaia" do
-  version "0.3.0"
-  sha256 "f0b14e634db8f9c587cb0e233f1af2c54847f79d57cceca0b02c547fd947e083"
+  version "0.4.0"
+  sha256 "a25aa7aa3e3fbeecd54bf145a5151a9fb676728b7eaf291d96ab5c2cdbd63ad0"
 
   url "https://github.com/aolivma/homebrew-tap/releases/download/gaia-v#{version}/gaia-#{version}-macos-universal.zip"
   name "Gaia"
