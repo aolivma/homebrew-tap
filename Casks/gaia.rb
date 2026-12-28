@@ -13,11 +13,11 @@ cask "gaia" do
 
   # O app é assinado ad-hoc (sem Developer ID/notarização); removemos a
   # quarentena para o Gatekeeper não bloquear a primeira abertura.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-r", "-d", "com.apple.quarantine", "#{appdir}/gaia.app"],
-                   must_succeed: false,
-                   print_stderr: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-r", "-d", "com.apple.quarantine", "{{appdir}}/gaia.app"],
+        must_succeed: false,
+        print_stderr: false
   end
 
   uninstall quit: "com.wails.gaia"
